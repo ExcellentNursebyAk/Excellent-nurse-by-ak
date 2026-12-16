@@ -8,20 +8,18 @@ import CBTTest from './CBTTest';
 
 const url = import.meta.env.VITE_SUPABASE_URL;
 const anon = import.meta.env.VITE_SUPABASE_ANON_KEY;
-
-const supabase = url && anon
-  ? createClient(url, anon)
-  : null;
+const supabase = url && anon ? createClient(url, anon) : null;
 
 function App() {
   const [items, setItems] = useState([]);
   const [query, setQuery] = useState('');
   const [category, setCategory] = useState('All');
   const [level, setLevel] = useState('All');
+
   const [session, setSession] = useState(null);
   const [isAdmin, setIsAdmin] = useState(false);
-  const [showLogin, setShowLogin] = useState(false);
 
+  const [showLogin, setShowLogin] = useState(false);
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
 
@@ -29,8 +27,8 @@ function App() {
   const [description, setDescription] = useState('');
   const [itemCategory, setItemCategory] = useState('Lecture Notes');
   const [itemLevel, setItemLevel] = useState('All Levels');
-
   const [file, setFile] = useState(null);
+
   const [message, setMessage] = useState('');
   const [busy, setBusy] = useState(false);
 
@@ -166,11 +164,6 @@ function App() {
 
     if (!supabase || !file || !isAdmin || !session?.user) {
       setMessage('Admin access or file is missing.');
-      return;
-    }
-
-    if (file.size > 25 * 1024 * 1024) {
-      setMessage('File size must not exceed 25 MB.');
       return;
     }
 
@@ -314,23 +307,20 @@ function App() {
           </p>
         </section>
 
-        {/* VIDEO CENTRE */}
-
         <VideoCentre
           supabase={supabase}
           isAdmin={isAdmin}
           session={session}
         />
 
-        {/* CBT EXAMINATION CENTRE */}
-
-        <section id="cbt-centre" className="cbt-section">
+        {/* CBT EXAMINATION SECTION */}
+        <section id="cbt" className="library">
           <div className="sectionHead">
             <div>
-              <p className="eyebrow green">TEST YOUR KNOWLEDGE</p>
-              <h2>Computer Based Test</h2>
+              <p className="eyebrow green">ONLINE EXAMINATION</p>
+              <h2>Computer Based Test (CBT)</h2>
               <p>
-                Practise nursing examinations and assess your knowledge.
+                Practise nursing questions and assess your knowledge.
               </p>
             </div>
           </div>
@@ -342,11 +332,10 @@ function App() {
               isAdmin={isAdmin}
             />
           ) : (
-            <div className="card setup">
+            <div className="card">
               <h3>Sign in to access CBT</h3>
               <p>
-                Please sign in to your account to take examinations.
-                Contact the administrator if you need a student account.
+                Please sign in to your account to take online tests.
               </p>
               <button
                 className="cta"
@@ -358,8 +347,6 @@ function App() {
           )}
         </section>
 
-        {/* ADMIN DASHBOARD */}
-
         {showLogin && (
           <section className="admin card">
             <div className="sectionHead">
@@ -370,7 +357,7 @@ function App() {
                 </h2>
               </div>
 
-              {isAdmin && (
+              {session && (
                 <button className="outline dark" onClick={logout}>
                   Sign out
                 </button>
@@ -490,8 +477,6 @@ function App() {
             {message && <p className="notice">{message}</p>}
           </section>
         )}
-
-        {/* RESOURCE LIBRARY */}
 
         <section id="library" className="library">
           <div className="sectionHead">
