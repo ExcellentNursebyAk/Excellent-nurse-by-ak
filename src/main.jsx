@@ -1,11 +1,9 @@
+
 import React, { useEffect, useMemo, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { createClient } from '@supabase/supabase-js';
 import './style.css';
-import React, { useEffect, useMemo, useState } from 'react';
-import { createRoot } from 'react-dom/client';
-import { createClient } from '@supabase/supabase-js';
-import './style.css';
+import VideoCentre from './VideoCentre';
 
 const url = import.meta.env.VITE_SUPABASE_URL;
 const anon = import.meta.env.VITE_SUPABASE_ANON_KEY;
@@ -303,11 +301,12 @@ function App() {
             and keep growing.
           </p>
         </section>
+
         <VideoCentre
-  supabase={supabase}
-  isAdmin={isAdmin}
-  session={session}
-/>
+          supabase={supabase}
+          isAdmin={isAdmin}
+          session={session}
+        />
 
         {showLogin && (
           <section className="admin card">
@@ -571,4 +570,3 @@ function App() {
 }
 
 createRoot(document.getElementById('root')).render(<App />);
-import VideoCentre from './VideoCentre';
