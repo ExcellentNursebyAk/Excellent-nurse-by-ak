@@ -4,7 +4,7 @@ import { createRoot } from 'react-dom/client';
 import { createClient } from '@supabase/supabase-js';
 import './style.css';
 import VideoCentre from './VideoCentre';
-import CBTTest from './CBTTest';
+import CBTTest from './CbtCentre';
 
 const url = import.meta.env.VITE_SUPABASE_URL;
 const anon = import.meta.env.VITE_SUPABASE_ANON_KEY;
