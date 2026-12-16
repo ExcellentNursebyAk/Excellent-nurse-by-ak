@@ -303,6 +303,11 @@ function App() {
             and keep growing.
           </p>
         </section>
+        <VideoCentre
+  supabase={supabase}
+  isAdmin={isAdmin}
+  session={session}
+/>
 
         {showLogin && (
           <section className="admin card">
