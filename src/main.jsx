@@ -4,10 +4,14 @@ import { createRoot } from 'react-dom/client';
 import { createClient } from '@supabase/supabase-js';
 import './style.css';
 import VideoCentre from './VideoCentre';
+import CBTTest from './CBTTest';
 
 const url = import.meta.env.VITE_SUPABASE_URL;
 const anon = import.meta.env.VITE_SUPABASE_ANON_KEY;
-const supabase = url && anon ? createClient(url, anon) : null;
+
+const supabase = url && anon
+  ? createClient(url, anon)
+  : null;
 
 function App() {
   const [items, setItems] = useState([]);
@@ -17,12 +21,15 @@ function App() {
   const [session, setSession] = useState(null);
   const [isAdmin, setIsAdmin] = useState(false);
   const [showLogin, setShowLogin] = useState(false);
+
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+
   const [title, setTitle] = useState('');
   const [description, setDescription] = useState('');
   const [itemCategory, setItemCategory] = useState('Lecture Notes');
   const [itemLevel, setItemLevel] = useState('All Levels');
+
   const [file, setFile] = useState(null);
   const [message, setMessage] = useState('');
   const [busy, setBusy] = useState(false);
@@ -159,6 +166,11 @@ function App() {
 
     if (!supabase || !file || !isAdmin || !session?.user) {
       setMessage('Admin access or file is missing.');
+      return;
+    }
+
+    if (file.size > 25 * 1024 * 1024) {
+      setMessage('File size must not exceed 25 MB.');
       return;
     }
 
@@ -302,11 +314,51 @@ function App() {
           </p>
         </section>
 
+        {/* VIDEO CENTRE */}
+
         <VideoCentre
           supabase={supabase}
           isAdmin={isAdmin}
           session={session}
         />
+
+        {/* CBT EXAMINATION CENTRE */}
+
+        <section id="cbt-centre" className="cbt-section">
+          <div className="sectionHead">
+            <div>
+              <p className="eyebrow green">TEST YOUR KNOWLEDGE</p>
+              <h2>Computer Based Test</h2>
+              <p>
+                Practise nursing examinations and assess your knowledge.
+              </p>
+            </div>
+          </div>
+
+          {session?.user ? (
+            <CBTTest
+              supabase={supabase}
+              user={session.user}
+              isAdmin={isAdmin}
+            />
+          ) : (
+            <div className="card setup">
+              <h3>Sign in to access CBT</h3>
+              <p>
+                Please sign in to your account to take examinations.
+                Contact the administrator if you need a student account.
+              </p>
+              <button
+                className="cta"
+                onClick={() => setShowLogin(true)}
+              >
+                Sign in
+              </button>
+            </div>
+          )}
+        </section>
+
+        {/* ADMIN DASHBOARD */}
 
         {showLogin && (
           <section className="admin card">
@@ -438,6 +490,8 @@ function App() {
             {message && <p className="notice">{message}</p>}
           </section>
         )}
+
+        {/* RESOURCE LIBRARY */}
 
         <section id="library" className="library">
           <div className="sectionHead">
