@@ -1,4 +1,7 @@
-
+import React, { useEffect, useMemo, useState } from 'react';
+import { createRoot } from 'react-dom/client';
+import { createClient } from '@supabase/supabase-js';
+import './style.css';
 import React, { useEffect, useMemo, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { createClient } from '@supabase/supabase-js';
@@ -563,3 +566,4 @@ function App() {
 }
 
 createRoot(document.getElementById('root')).render(<App />);
+import VideoCentre from './VideoCentre';
